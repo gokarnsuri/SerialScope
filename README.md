@@ -112,7 +112,14 @@ Run the test suite after installing the requirements:
 python -m unittest discover -s tests -v
 ```
 
-For headless Linux testing, set `QT_QPA_PLATFORM=offscreen`. Linux also has a pseudo-terminal integration test when PTYs are available.
+For headless Linux testing, set `QT_QPA_PLATFORM=offscreen`. Qt still needs its graphics libraries to load. On a minimal Ubuntu or Debian system, install them before running the tests.
+
+```sh
+sudo apt-get update
+sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon0
+```
+
+Linux also has a pseudo-terminal integration test when PTYs are available.
 
 ### Build a standalone distribution
 
